@@ -12,12 +12,14 @@
 #define SFT_ENT RSFT_T(KC_ENT)
 
 /* --- HOME ROW MODS --- */
-#define HM_S LCTL_T(KC_S)
-#define HM_D LALT_T(KC_D)
-#define HM_F LGUI_T(KC_F)
-#define HM_J LGUI_T(KC_J)
-#define HM_K LALT_T(KC_K)
-#define HM_L LCTL_T(KC_L)
+#define HM_A LCTL_T(KC_A)
+#define HM_S LALT_T(KC_S)
+#define HM_D LGUI_T(KC_D)
+#define HM_F LSFT_T(KC_F)
+#define HM_J RSFT_T(KC_J)
+#define HM_K RGUI_T(KC_K)
+#define HM_L LALT_T(KC_L)
+#define HM_SCLN RCTL_T(KC_SCLN)
 
 const uint16_t PROGMEM combo_cg_togg[] = {KC_G, KC_H, COMBO_END};
 const uint16_t PROGMEM combo_caps_word[] = {KC_T, KC_Y, COMBO_END};
@@ -84,17 +86,17 @@ combo_t key_combos[] = {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // BASE
 LAYOUT(
-    KC_GRV,  KC_1, KC_2,    KC_3,    KC_4,   KC_5,                      KC_6,     KC_7,   KC_8,    KC_9,    KC_0,    KC_DEL,
-    KC_ESC,  KC_Q, KC_W,    KC_E,    KC_R,   KC_T,                      KC_Y,     KC_U,   KC_I,    KC_O,    KC_P,    KC_LBRC,
-    KC_F18,  KC_A, HM_S,    HM_D,    HM_F,   KC_G,                      KC_H,     HM_J,   HM_K,    HM_L,    KC_SCLN, KC_QUOT,
-    KC_BSLS, KC_Z, KC_X,    KC_C,    KC_V,   KC_B,    XXXXXXX, XXXXXXX, KC_N,     KC_M,   KC_COMM, KC_DOT,  KC_SLSH, KC_RBRC,
-                   XXXXXXX, XXXXXXX, KC_ESC, TAB_NAV, SFT_SPC, SFT_ENT, BSPC_NUM, KC_DEL, XXXXXXX, XXXXXXX
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,     KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
+    KC_F18,  HM_A,    HM_S,    HM_D,    HM_F,    KC_G,                      KC_H,     HM_J,    HM_K,    HM_L,    HM_SCLN, KC_QUOT,
+    KC_BSLS, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    XXXXXXX, XXXXXXX, KC_N,     KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RBRC,
+                      XXXXXXX, XXXXXXX, KC_ESC,  TAB_NAV, KC_SPC,  KC_ENT,  BSPC_NUM, KC_DEL,  XXXXXXX, XXXXXXX
 ),
 // NAV
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
     _______, _______, _______, _______, _______, _______,                   _______, KC_HOME, KC_UP,   KC_END,  _______, _______,
-    _______, _______, KC_LCTL, KC_LALT, KC_LGUI, _______,                   _______, KC_LEFT, KC_DOWN, KC_RGHT, _______, _______,
+    _______, KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______,                   _______, KC_LEFT, KC_DOWN, KC_RGHT, _______, _______,
     _______, _______, _______, _______, _______, _______, _______, _______, _______, KC_PGDN, KC_INS,  KC_PGUP, _______, _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 ),
@@ -102,7 +104,7 @@ LAYOUT(
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
     _______, _______, KC_7,    KC_8,    KC_9,    _______,                   _______, _______, _______, _______, _______, _______,
-    _______, _______, KC_4,    KC_5,    KC_6,    _______,                   _______, KC_RGUI, KC_LALT, KC_RCTL, _______, _______,
+    _______, _______, KC_4,    KC_5,    KC_6,    _______,                   _______, KC_RSFT, KC_RGUI, KC_LALT, KC_RCTL, _______,
     _______, KC_0,    KC_1,    KC_2,    KC_3,    KC_0,    _______, _______, _______, _______, _______, _______, _______, _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 ),
