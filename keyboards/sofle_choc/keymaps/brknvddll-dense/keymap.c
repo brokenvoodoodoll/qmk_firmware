@@ -43,6 +43,11 @@ const uint16_t PROGMEM sd_combo[] = {HM_S, HM_D, COMBO_END};
 const uint16_t PROGMEM df_combo[] = {HM_D, HM_F, COMBO_END};
 const uint16_t PROGMEM fg_combo[] = {HM_F, KC_G, COMBO_END};
 
+const uint16_t PROGMEM zx_combo[] = {KC_Z, KC_X, COMBO_END};
+const uint16_t PROGMEM xc_combo[] = {KC_X, KC_C, COMBO_END};
+const uint16_t PROGMEM cv_combo[] = {KC_C, KC_V, COMBO_END};
+const uint16_t PROGMEM vb_combo[] = {KC_V, KC_B, COMBO_END};
+
 const uint16_t PROGMEM yu_combo[] = {KC_Y, KC_U, COMBO_END};
 const uint16_t PROGMEM ui_combo[] = {KC_U, KC_I, COMBO_END};
 const uint16_t PROGMEM io_combo[] = {KC_I, KC_O, COMBO_END};
@@ -66,18 +71,18 @@ combo_t key_combos[] = {
     COMBO(er_combo, KC_MINS),
     COMBO(rt_combo, KC_BSLS),
 
-    COMBO(as_combo, S(KC_GRV)),
-    COMBO(sd_combo, S(KC_EQL)),
-    COMBO(df_combo, S(KC_MINS)),
-    COMBO(fg_combo, S(KC_BSLS)),
+    COMBO(zx_combo, S(KC_GRV)),
+    COMBO(xc_combo, S(KC_EQL)),
+    COMBO(cv_combo, S(KC_MINS)),
+    COMBO(vb_combo, S(KC_BSLS)),
 
     COMBO(yu_combo, S(KC_LBRC)),
     COMBO(ui_combo, S(KC_9)),
     COMBO(io_combo, KC_LBRC),
 
-    COMBO(hj_combo, S(KC_RBRC)),
-    COMBO(jk_combo, S(KC_0)),
-    COMBO(kl_combo, KC_RBRC),
+    COMBO(nm_combo, S(KC_RBRC)),
+    COMBO(mcomm_combo, S(KC_0)),
+    COMBO(commdot_combo, KC_RBRC),
 
     // COMBO(as_combo, S(KC_GRV)),
     // COMBO(zx_combo, S(KC_GRV)),
@@ -102,30 +107,26 @@ LAYOUT(
     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
     KC_GRV,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,     KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
     KC_F18,  HM_A,    HM_S,    HM_D,    HM_F,    KC_G,                      KC_H,     HM_J,    HM_K,    HM_L,    HM_SCLN, KC_QUOT,
-    KC_BSLS, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    XXXXXXX, XXXXXXX, KC_N,     KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RBRC,
+    KC_ESC,  KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    XXXXXXX, XXXXXXX, KC_N,     KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RBRC,
                       XXXXXXX, XXXXXXX, KC_ESC,  TAB_NAV, KC_SPC,  KC_ENT,  BSPC_NAV, KC_DEL,  XXXXXXX, XXXXXXX
 ),
-// NAV
+// FNUM
 LAYOUT(
-    _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
-    _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    _______,
-    _______, HM_PGUP, HM_PGDN, HM_HOME, HM_END,  KC_F12,                    KC_LEFT, HM_DOWN, HM_UP,   HM_RGHT, KC_RCTL, KC_F12,
-    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   _______, _______, KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
+    _______, _______, _______, _______, _______, _______,                   _______,  _______, _______, _______, _______, _______,
+    _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,     KC_7,    KC_8,    KC_9,    KC_0,    _______,
+    _______, HM_PGUP, HM_PGDN, HM_HOME, HM_END,  KC_F12,                    KC_LEFT,  HM_DOWN, HM_UP,   HM_RGHT, KC_RCTL, _______,
+    _______, S(KC_1), S(KC_2), S(KC_3), S(KC_4), S(KC_5), _______, _______, S(KC_6),  S(KC_7), S(KC_8), _______, _______, _______,
                       _______, _______, _______, TAB_MED, _______, _______, BSPC_MED, _______, _______, _______
 ),
 // MED
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
-    _______, _______, _______, _______, _______, _______,                   _______, CG_SWAP, AG_SWAP, _______, _______, _______,
-    _______, RM_HUED, RM_SATD, RM_VALD, RM_PREV, _______,                   KC_MPRV, KC_MPLY, KC_MUTE, KC_MNXT, _______, QK_BOOT,
-    _______, RM_HUEU, RM_SATU, RM_VALU, RM_NEXT, RM_TOGG, _______, _______, _______, CG_NORM, AG_NORM, _______, _______, _______,
+    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                     KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
+    QK_BOOT, RM_HUED, RM_SATD, RM_VALD, RM_PREV, _______,                   KC_MPRV, KC_MPLY, KC_MUTE, KC_MNXT, _______, KC_F12,
+    _______, RM_HUEU, RM_SATU, RM_VALU, RM_NEXT, RM_TOGG, _______, _______, CG_SWAP, CG_NORM, AG_SWAP, AG_NORM, _______, _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
   )
 };
-
-layer_state_t layer_state_set_user(layer_state_t state) {
-    return update_tri_layer_state(state, NAV, NAV, MED);
-}
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
@@ -201,7 +202,7 @@ void oled_write_uint16(uint16_t data) {
 void render_layer_status(void) {
     uint8_t active_layer = get_highest_layer(layer_state);
     oled_write_P(PSTR("BASE\n"), active_layer == BASE);
-    oled_write_P(PSTR("NAV\n"), active_layer == NAV);
+    oled_write_P(PSTR("FNUM\n"), active_layer == NAV);
     oled_write_P(PSTR("MED\n"), active_layer == MED);
 }
 

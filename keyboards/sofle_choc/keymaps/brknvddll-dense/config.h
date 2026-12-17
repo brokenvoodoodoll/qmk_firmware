@@ -46,10 +46,6 @@
 #define NAV 1
 #define MED 2
 
-#define TRI_LAYER_LOWER_LAYER NAV
-#define TRI_LAYER_UPPER_LAYER NAV
-#define TRI_LAYER_ADJUST_LAYER MED
-
 // ============
 // RGB MATRICES
 // ============
