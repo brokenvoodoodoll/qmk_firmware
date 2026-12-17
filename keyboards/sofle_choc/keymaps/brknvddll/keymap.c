@@ -21,8 +21,8 @@
 #define HM_L LALT_T(KC_L)
 #define HM_SCLN RCTL_T(KC_SCLN)
 
-const uint16_t PROGMEM combo_cg_togg[] = {KC_G, KC_H, COMBO_END};
-const uint16_t PROGMEM combo_caps_word[] = {KC_T, KC_Y, COMBO_END};
+const uint16_t PROGMEM combo_caps_word[] = {KC_G, KC_H, COMBO_END};
+const uint16_t PROGMEM combo_cg_togg[] = {KC_T, KC_Y, COMBO_END};
 
 const uint16_t PROGMEM qw_combo[] = {KC_Q, KC_W, COMBO_END};
 const uint16_t PROGMEM we_combo[] = {KC_W, KC_E, COMBO_END};
@@ -50,8 +50,8 @@ const uint16_t PROGMEM commdot_combo[] = {KC_COMM, KC_DOT, COMBO_END};
 const uint16_t PROGMEM dotslsh_combo[] = {KC_DOT, KC_SLSH, COMBO_END};
 
 combo_t key_combos[] = {
-    COMBO(combo_cg_togg, CG_TOGG),
     COMBO(combo_caps_word, CW_TOGG),
+    COMBO(combo_cg_togg, CG_TOGG),
 
     COMBO(qw_combo, KC_GRV),
     COMBO(we_combo, KC_EQL),
@@ -95,25 +95,25 @@ LAYOUT(
 // NAV
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
-    _______, _______, _______, _______, _______, _______,                   _______, KC_HOME, KC_UP,   KC_END,  _______, _______,
-    _______, KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______,                   _______, KC_LEFT, KC_DOWN, KC_RGHT, _______, _______,
-    _______, _______, _______, _______, _______, _______, _______, _______, _______, KC_PGDN, KC_INS,  KC_PGUP, _______, _______,
+    _______, _______, _______, _______, _______, _______,                   KC_PGUP, KC_HOME, KC_UP,   KC_END,  _______, _______,
+    _______, KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______,                   KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, _______, _______,
+    _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 ),
 // NUM
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
-    _______, _______, KC_7,    KC_8,    KC_9,    _______,                   _______, _______, _______, _______, _______, _______,
-    _______, _______, KC_4,    KC_5,    KC_6,    _______,                   _______, KC_RSFT, KC_RGUI, KC_LALT, KC_RCTL, _______,
-    _______, KC_0,    KC_1,    KC_2,    KC_3,    KC_0,    _______, _______, _______, _______, _______, _______, _______, _______,
+    _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    _______,
+    _______, KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, _______,                   _______, KC_RSFT, KC_RGUI, KC_LALT, KC_RCTL, _______,
+    _______, S(KC_1), S(KC_2), S(KC_3), S(KC_4), S(KC_5), _______, _______, S(KC_6), S(KC_7), S(KC_8), _______, _______, _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 ),
 // MED
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
     _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                     KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______,
-    RM_PREV, RM_SPDD, RM_HUED, RM_SATD, RM_VALD, RM_TOGG,                   KC_F11,  KC_VOLU, KC_MPLY, KC_MNXT, KC_BRIU, _______,
-    RM_NEXT, RM_SPDU, RM_HUEU, RM_SATU, RM_VALU, _______, _______, _______, KC_F12,  KC_VOLD, KC_MUTE, KC_MPRV, KC_BRID, _______,
+    RM_PREV, RM_SPDD, RM_HUED, RM_SATD, RM_VALD, RM_TOGG,                   KC_F11,  KC_VOLU, KC_MNXT, KC_MPLY, KC_BRIU, _______,
+    RM_NEXT, RM_SPDU, RM_HUEU, RM_SATU, RM_VALU, _______, _______, _______, KC_F12,  KC_VOLD, KC_MPRV, KC_MUTE, KC_BRID, _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
   )
 };
@@ -225,16 +225,16 @@ void render_layer_status(void) {
 }
 
 void render_swap_status(void) {
-    if (is_caps_word_on()) {
-        oled_write_P(PSTR("CW ON"), true);
-    } else {
-        oled_write_P(PSTR("CWOFF"), false);
-    }
-
     if (keymap_config.swap_lctl_lgui) {
         oled_write_P(PSTR("CGWIN"), true);
     } else {
         oled_write_P(PSTR("CGMAC"), false);
+    }
+
+    if (is_caps_word_on()) {
+        oled_write_P(PSTR("CW ON"), true);
+    } else {
+        oled_write_P(PSTR("CWOFF"), false);
     }
 }
 
