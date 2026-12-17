@@ -6,8 +6,8 @@
 #include "quantum_keycodes.h"
 #include QMK_KEYBOARD_H
 
-#define TAB_NAV LT(NAV, KC_TAB)
-#define BSPC_NAV LT(NAV, KC_BSPC)
+#define TAB_NUM LT(NUM, KC_TAB)
+#define BSPC_NUM LT(NUM, KC_BSPC)
 #define TAB_MED LT(MED, KC_TAB)
 #define BSPC_MED LT(MED, KC_BSPC)
 #define SFT_SPC LSFT_T(KC_SPC)
@@ -108,7 +108,7 @@ LAYOUT(
     KC_GRV,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,     KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
     KC_F18,  HM_A,    HM_S,    HM_D,    HM_F,    KC_G,                      KC_H,     HM_J,    HM_K,    HM_L,    HM_SCLN, KC_QUOT,
     KC_ESC,  KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    XXXXXXX, XXXXXXX, KC_N,     KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RBRC,
-                      XXXXXXX, XXXXXXX, KC_ESC,  TAB_NAV, KC_SPC,  KC_ENT,  BSPC_NAV, KC_DEL,  XXXXXXX, XXXXXXX
+                      XXXXXXX, XXXXXXX, KC_ESC,  TAB_NUM, KC_SPC,  KC_ENT,  BSPC_NUM, KC_DEL,  XXXXXXX, XXXXXXX
 ),
 // FNUM
 LAYOUT(
@@ -202,7 +202,7 @@ void oled_write_uint16(uint16_t data) {
 void render_layer_status(void) {
     uint8_t active_layer = get_highest_layer(layer_state);
     oled_write_P(PSTR("BASE\n"), active_layer == BASE);
-    oled_write_P(PSTR("FNUM\n"), active_layer == NAV);
+    oled_write_P(PSTR("NUM\n"), active_layer == NUM);
     oled_write_P(PSTR("MED\n"), active_layer == MED);
 }
 

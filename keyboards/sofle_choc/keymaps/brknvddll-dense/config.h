@@ -43,7 +43,7 @@
 // Layers
 // ======
 #define BASE 0
-#define NAV 1
+#define NUM 1
 #define MED 2
 
 // ============
