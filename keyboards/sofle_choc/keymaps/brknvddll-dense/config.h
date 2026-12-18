@@ -45,6 +45,8 @@
 #define BASE 0
 #define NUM 1
 #define MED 2
+#define GAM1 3
+#define GAM2 4
 
 // ============
 // RGB MATRICES

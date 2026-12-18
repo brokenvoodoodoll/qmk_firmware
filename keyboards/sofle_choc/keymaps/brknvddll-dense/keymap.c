@@ -13,6 +13,9 @@
 #define SFT_SPC LSFT_T(KC_SPC)
 #define SFT_ENT RSFT_T(KC_ENT)
 
+#define GAM_TOG TG(GAM1)
+#define GAM2_MO MO(GAM2)
+
 /* --- HOME ROW MODS --- */
 #define HM_A LCTL_T(KC_A)
 #define HM_S LALT_T(KC_S)
@@ -31,6 +34,7 @@
 #define HM_UP RGUI_T(KC_UP)
 #define HM_RGHT LALT_T(KC_RGHT)
 
+/* --- COMBOS --- */
 const uint16_t PROGMEM combo_caps_word[] = {KC_G, KC_H, COMBO_END};
 
 const uint16_t PROGMEM qw_combo[] = {KC_Q, KC_W, COMBO_END};
@@ -101,6 +105,7 @@ combo_t key_combos[] = {
     // COMBO(nm_combo, S(KC_RBRC)),
 };
 
+/* --- LAYOUT --- */
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // BASE
 LAYOUT(
@@ -121,11 +126,27 @@ LAYOUT(
 // MED
 LAYOUT(
     _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
-    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                     KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-    QK_BOOT, RM_HUED, RM_SATD, RM_VALD, RM_PREV, _______,                   KC_MPRV, KC_MPLY, KC_MUTE, KC_MNXT, _______, KC_F12,
-    _______, RM_HUEU, RM_SATU, RM_VALU, RM_NEXT, RM_TOGG, _______, _______, CG_SWAP, CG_NORM, AG_SWAP, AG_NORM, _______, _______,
+    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                     KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______,
+    QK_BOOT, RM_HUED, RM_SATD, RM_VALD, RM_PREV, RM_TOGG,                   KC_MPRV, KC_MPLY, KC_MUTE, KC_MNXT, KC_F11,  _______,
+    GAM_TOG, RM_HUEU, RM_SATU, RM_VALU, RM_NEXT, _______, _______, _______, CG_SWAP, CG_NORM, AG_SWAP, AG_NORM, KC_F12,  _______,
                       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
-  )
+),
+// GAM1
+LAYOUT(
+    _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
+    KC_ESC,  KC_T,    KC_Q,    KC_W,    KC_E,    KC_R,                      _______, _______, _______, _______, _______, _______,
+    KC_TAB,  KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                      _______, _______, _______, _______, _______, _______,
+    KC_I,    KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    _______, _______, _______, _______, _______, _______, _______, _______,
+                      _______, _______, _______, GAM2_MO, _______, _______, _______, _______, _______, _______
+),
+// GAM2
+LAYOUT(
+    _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
+    _______, KC_6,    KC_7,    _______, KC_8,    KC_9,                      _______, _______, _______, _______, _______, _______,
+    _______, _______, _______, _______, _______, KC_0,                      _______, _______, _______, _______, _______, _______,
+    _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    _______, _______, _______, _______, _______, _______, _______, _______,
+                      _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
+)
 };
 
 #if defined(ENCODER_MAP_ENABLE)
@@ -133,13 +154,12 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     { ENCODER_CCW_CW(MS_WHLL, MS_WHLR), ENCODER_CCW_CW(MS_WHLU, MS_WHLD) },
     { ENCODER_CCW_CW(KC_BRIU, KC_BRID), ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
     { ENCODER_CCW_CW(KC_BRIU, KC_BRID), ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
+    { ENCODER_CCW_CW(KC_BRIU, KC_BRID), ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
+    { ENCODER_CCW_CW(KC_BRIU, KC_BRID), ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
 };
 #endif
 
-oled_rotation_t oled_init_user(oled_rotation_t rotation) {
-    return OLED_ROTATION_270;
-}
-
+/* --- TIMINGS --- */
 #ifdef CHORDAL_HOLD
 char chordal_hold_handedness(keypos_t key) {
     uint8_t rows_per_hand = MATRIX_ROWS / 2;
@@ -170,12 +190,17 @@ uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
         case KC_M:
         case KC_COMM:
         case KC_DOT:
-            return 35;
+            return 30;
     }
 
     return COMBO_TERM;
 }
 #endif
+
+/* --- OLED --- */
+oled_rotation_t oled_init_user(oled_rotation_t rotation) {
+    return OLED_ROTATION_270;
+}
 
 void oled_write_uint8(uint8_t data) {
     char str[] = "   ";
@@ -204,6 +229,8 @@ void render_layer_status(void) {
     oled_write_P(PSTR("BASE\n"), active_layer == BASE);
     oled_write_P(PSTR("NUM\n"), active_layer == NUM);
     oled_write_P(PSTR("MED\n"), active_layer == MED);
+    oled_write_P(PSTR("GAM1\n"), active_layer == GAM1);
+    oled_write_P(PSTR("GAM2\n"), active_layer == GAM2);
 }
 
 bool oled_task_user(void) {
@@ -212,4 +239,3 @@ bool oled_task_user(void) {
     }
     return false;
 }
-
